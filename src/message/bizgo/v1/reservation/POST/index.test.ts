@@ -17,7 +17,11 @@ void describe('message/bizgo/v1/reservation/POST', () => {
 
 		const cases = [
 			{ name: 'less than 10 minutes ahead', ms: 5 * 60 * 1000, code: 'A316' },
-			{ name: 'more than 1 year ahead', ms: 366 * 24 * 60 * 60 * 1000, code: 'A331' },
+			{
+				name: 'more than 1 year ahead',
+				ms: 367 * 24 * 60 * 60 * 1000, // over a year even across Feb 29
+				code: 'A331',
+			},
 		];
 
 		for (const { name, ms, code } of cases) {
