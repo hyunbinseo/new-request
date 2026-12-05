@@ -43,13 +43,14 @@ GET  /v1/user/id/{id}      →  v1/user/id/GET
 
 ## JSDoc
 
-- Added only for what the type can't express:
-  - Value constraints (e.g. format, time zone, range).
-  - Behavior confirmed by integration tests that differs from, or is missing in, the vendor docs.
-- Not added for field descriptions, or for links to `docs/`.
-- Written as fragments without trailing periods: `/** … */` for one fact, a `-` list for more.
-- Ranges written as `1–1000`, or `Up to 1000` when the lower bound is `0`.
-- Error codes written as `rejected with <CODE>` (e.g. ``Over 1000 is rejected with `A213` ``).
+- Only for value constraints, or tested behavior the vendor docs lack or contradict.
+- No field descriptions or `docs/` links.
+- Fragments without periods: `/** … */` for one fact, a `-` list for more.
+- Phrased like:
+  - `1–1000`, `Up to 100 characters`, `Up to 1000, defaults to 100`
+  - `` `yyyy-MM-dd HH:mm:ss` in KST (e.g. `2026-05-01 10:00:00`) ``
+  - ``Over 1000 is rejected with `A213` ``
+  - ``Echoes `destinations[].ref`, missing in the docs``
 
 ## Testing
 

@@ -48,7 +48,7 @@ type ReservationMessageFlowItem =
 export type RequestBody = DestinationsInput<MessageFlowDestination> &
 	ResvSendTimeInput & {
 		messageFlow: ReservationMessageFlowItem[];
-		/** Max length 100 */
+		/** Up to 100 characters */
 		resvName?: string;
 		ref?: string;
 	};

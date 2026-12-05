@@ -46,7 +46,7 @@ export type ReservationDestination = {
 	msgKey: string;
 	destSeq: number;
 	to: string;
-	/** The destination as sent, shape missing in the docs */
+	/** Echoes the sent destination, whose shape is missing in the docs */
 	destData?: Destination;
 	status?: string;
 	responseCode?: string;

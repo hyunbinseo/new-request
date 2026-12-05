@@ -6,6 +6,6 @@ export type { Options, ResponseBodyException } from '#bizgo/v1/types.ts';
 export type { ReservationResponseBody as ResponseBody } from '#bizgo/v1/reservation/types.ts';
 
 export type RequestBody = ResvSendTimeInput & {
-	/** Max length 100 */
+	/** Up to 100 characters */
 	resvName?: string;
 };
