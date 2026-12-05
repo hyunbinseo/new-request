@@ -86,10 +86,13 @@ const matches = (type: Type, documented: string): boolean => {
 
 const root = (page: string, endpoint: string, section: string, group: string): Member[] => {
 	if (group === 'Path Parameters') return [OPAQUE]; // function arguments (e.g. `getReservation(resvKey, opts)`)
+	// Keyed by endpoint too, since a page may reuse a section title across endpoints.
 	const narrowed =
 		group === 'Body Parameters' &&
-		checker.getTypeOfPropertyOfType(Sections, page) &&
-		checker.getTypeOfPropertyOfType(checker.getTypeOfPropertyOfType(Sections, page)!, section);
+		[page, endpoint, section].reduce<Type | undefined>(
+			(type, key) => type && checker.getTypeOfPropertyOfType(type, key),
+			Sections,
+		);
 	if (narrowed) return [...members(narrowed)];
 	const groups = checker.getTypeOfPropertyOfType(Endpoints, endpoint);
 	const body = groups && checker.getTypeOfPropertyOfType(groups, group);

@@ -64,24 +64,33 @@ export type Endpoints = {
 };
 
 type Flow<Body, Item> = Omit<Body, 'messageFlow'> & { messageFlow: Item[] };
+type SendFlow<Item> = Flow<Send.RequestBody, Item>;
+type TemplateFlow<Item> = Flow<Send.TemplateRequestBody, Item>;
+type ReservationFlow<Item> = Flow<Create.RequestBody, Item>;
 
-// Sections that document only one member of a union. Others are checked against the endpoint's body,
-// where `messageFlow[].<channel>` already narrows to the channel's message type.
+// Sections that document only one member of a union, keyed by page, endpoint, and title.
+// Others are checked against the endpoint's body, where `messageFlow[].<channel>` already narrows
+// to the channel's message type.
 export type Sections = {
 	'comm/kakao-alimtalk': {
-		'알림톡 발송': Flow<Send.RequestBody, { alimtalk: AlimtalkMessageRegular }>;
-		'템플릿 자동 치환 발송': Flow<Send.TemplateRequestBody, { alimtalk: AlimtalkMessageTemplate }>;
-		'예약 발송': Flow<Create.RequestBody, { alimtalk: AlimtalkMessageRegular }>;
+		'POST /api/comm/v1/send/omni': {
+			'알림톡 발송': SendFlow<{ alimtalk: AlimtalkMessageRegular }>;
+			'템플릿 자동 치환 발송': TemplateFlow<{ alimtalk: AlimtalkMessageTemplate }>;
+		};
+		'POST /api/comm/v1/reservation': {
+			'예약 발송': ReservationFlow<{ alimtalk: AlimtalkMessageRegular }>;
+		};
 	};
 	'comm/kakao-brand': {
-		'기본형 메시지 발송': Flow<Send.RequestBody, { brandmessage: BrandMessageBasic }>;
-		'기본형 템플릿 자동 치환 발송': Flow<
-			Send.TemplateRequestBody,
-			{ brandmessage: BrandMessageTemplate }
-		>;
-		'자유형 메시지 발송': Flow<Send.RequestBody, { brandmessage: BrandMessageFree }>;
-		'기본형 예약 발송': Flow<Create.RequestBody, { brandmessage: BrandMessageBasic }>;
-		'자유형 예약 발송': Flow<Create.RequestBody, { brandmessage: BrandMessageFree }>;
+		'POST /api/comm/v1/send/omni': {
+			'기본형 메시지 발송': SendFlow<{ brandmessage: BrandMessageBasic }>;
+			'기본형 템플릿 자동 치환 발송': TemplateFlow<{ brandmessage: BrandMessageTemplate }>;
+			'자유형 메시지 발송': SendFlow<{ brandmessage: BrandMessageFree }>;
+		};
+		'POST /api/comm/v1/reservation': {
+			'기본형 예약 발송': ReservationFlow<{ brandmessage: BrandMessageBasic }>;
+			'자유형 예약 발송': ReservationFlow<{ brandmessage: BrandMessageFree }>;
+		};
 	};
 };
 
