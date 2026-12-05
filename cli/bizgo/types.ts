@@ -34,14 +34,22 @@ export type Endpoints = {
 		'Query Parameters': List.Query;
 		'Returns': List.ResponseBody;
 	};
-	'GET /api/comm/v1/reservation/resvKey/{resvKey}': { Returns: Get.ResponseBody };
+	'GET /api/comm/v1/reservation/resvKey/{resvKey}': {
+		Returns: Get.ResponseBody;
+	};
 	'PUT /api/comm/v1/reservation/resvKey/{resvKey}': {
 		'Body Parameters': Update.RequestBody;
 		'Returns': Update.ResponseBody;
 	};
-	'POST /api/comm/v1/reservation/resvKey/{resvKey}/cancel': { Returns: Cancel.ResponseBody };
-	'POST /api/comm/v1/reservation/resvKey/{resvKey}/stop': { Returns: Stop.ResponseBody };
-	'POST /api/comm/v1/reservation/resvKey/{resvKey}/resume': { Returns: Resume.ResponseBody };
+	'POST /api/comm/v1/reservation/resvKey/{resvKey}/cancel': {
+		Returns: Cancel.ResponseBody;
+	};
+	'POST /api/comm/v1/reservation/resvKey/{resvKey}/stop': {
+		Returns: Stop.ResponseBody;
+	};
+	'POST /api/comm/v1/reservation/resvKey/{resvKey}/resume': {
+		Returns: Resume.ResponseBody;
+	};
 	'POST /api/comm/v1/reservation/resvKey/{resvKey}/destinations': {
 		'Body Parameters': AddDestinations.RequestBody;
 		'Returns': AddDestinations.ResponseBody;

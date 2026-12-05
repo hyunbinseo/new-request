@@ -270,6 +270,8 @@ if (drift.length) {
 	process.exitCode = 1;
 }
 if (previous !== next) {
-	console.error('Snapshot changed: review and commit cli/bizgo/docs.tsv, then run `node --run check`');
+	console.error(
+		'Snapshot changed: review and commit cli/bizgo/docs.tsv, then run `node --run check`',
+	);
 	process.exitCode = 1;
 }
