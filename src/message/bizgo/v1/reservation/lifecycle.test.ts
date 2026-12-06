@@ -161,13 +161,13 @@ void describe('message/bizgo/v1/reservation', () => {
 
 			assert.ok(!(stopped instanceof Error));
 			assert.equal(stopped.ok, false);
-			assert.equal(stopped.body.data.code, 'A824');
+			assert.equal(stopped.body.data?.code, 'A824');
 
 			const resumed = await resumeReservation(resvKey, opts);
 
 			assert.ok(!(resumed instanceof Error));
 			assert.equal(resumed.ok, false);
-			assert.equal(resumed.body.data.code, 'A824');
+			assert.equal(resumed.body.data?.code, 'A824');
 		});
 
 		await t.test('POST cancel', async () => {

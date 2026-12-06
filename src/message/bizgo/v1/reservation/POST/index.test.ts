@@ -38,11 +38,10 @@ void describe('message/bizgo/v1/reservation/POST', () => {
 				assert.ok(!(response instanceof Error));
 
 				// Cancel if accepted, so it doesn't linger in the sandbox.
-				if ('resvKey' in response.body.data)
-					await cancelReservation(response.body.data.resvKey, opts);
+				if (response.ok) await cancelReservation(response.body.data.resvKey, opts);
 
 				assert.equal(response.ok, false);
-				assert.equal(response.body.data.code, code);
+				assert.equal(response.body.data?.code, code);
 			});
 		}
 	});
@@ -65,10 +64,10 @@ void describe('message/bizgo/v1/reservation/POST', () => {
 		assert.ok(!(response instanceof Error));
 
 		// Cancel if accepted, so it doesn't linger in the sandbox.
-		if ('resvKey' in response.body.data) await cancelReservation(response.body.data.resvKey, opts);
+		if (response.ok) await cancelReservation(response.body.data.resvKey, opts);
 
 		assert.equal(response.ok, false);
-		assert.equal(response.body.data.code, 'A306');
+		assert.equal(response.body.data?.code, 'A306');
 	});
 
 	// See https://github.com/hyunbinseo/new-request/issues/17
@@ -90,10 +89,10 @@ void describe('message/bizgo/v1/reservation/POST', () => {
 		assert.ok(!(response instanceof Error));
 
 		// Cancel if accepted, so it doesn't linger in the sandbox.
-		if ('resvKey' in response.body.data) await cancelReservation(response.body.data.resvKey, opts);
+		if (response.ok) await cancelReservation(response.body.data.resvKey, opts);
 
 		assert.equal(response.ok, false);
-		assert.equal(response.body.data.code, 'A315');
+		assert.equal(response.body.data?.code, 'A315');
 	});
 
 	// See https://github.com/hyunbinseo/new-request/issues/17
@@ -115,10 +114,10 @@ void describe('message/bizgo/v1/reservation/POST', () => {
 		assert.ok(!(response instanceof Error));
 
 		// Cancel if accepted, so it doesn't linger in the sandbox.
-		if ('resvKey' in response.body.data) await cancelReservation(response.body.data.resvKey, opts);
+		if (response.ok) await cancelReservation(response.body.data.resvKey, opts);
 
 		assert.equal(response.ok, false);
-		assert.equal(response.body.data.code, 'A318');
+		assert.equal(response.body.data?.code, 'A318');
 	});
 
 	void test('reads a UTC resvSendTime as KST', async (t) => {

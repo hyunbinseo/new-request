@@ -64,7 +64,7 @@ void describe('message/bizgo/v1/reservation/list/GET', () => {
 
 				assert.ok(!(response instanceof Error));
 				assert.equal(response.ok, false);
-				assert.equal(response.body.data.code, 'A213');
+				assert.equal(response.body.data?.code, 'A213');
 			}
 		});
 
@@ -73,7 +73,7 @@ void describe('message/bizgo/v1/reservation/list/GET', () => {
 
 			assert.ok(!(response instanceof Error));
 			assert.equal(response.ok, false);
-			assert.equal(response.body.data.code, 'A213');
+			assert.equal(response.body.data?.code, 'A213');
 		});
 
 		await t.test('returns an empty page for a limit of 0', async () => {
@@ -90,7 +90,7 @@ void describe('message/bizgo/v1/reservation/list/GET', () => {
 
 			assert.ok(!(response instanceof Error));
 			assert.equal(response.ok, false);
-			assert.equal(response.body.data.code, 'A010');
+			assert.equal(response.body.data?.code, 'A010');
 		});
 	});
 });

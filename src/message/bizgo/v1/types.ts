@@ -17,10 +17,16 @@ type ResultStatus = {
 	result: string;
 };
 
-export type ResponseBodyException = {
+// Status only, without `data.data` (e.g. a rejected request).
+export type ResultStatusBody = {
 	common: Common;
 	data: ResultStatus;
 };
+
+export type ResponseBodyException =
+	| ResultStatusBody
+	// Rejected before reaching the API (e.g. `A403` for an IP not in the allowlist)
+	| { common: Common; data?: never };
 
 // Successful responses nest the payload in `data.data`, with extra fields (e.g. `resvKey`) beside it.
 export type ResultBody<Data, Extra = {}> = {

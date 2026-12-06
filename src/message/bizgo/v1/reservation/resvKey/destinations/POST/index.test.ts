@@ -59,7 +59,7 @@ void describe('message/bizgo/v1/reservation/resvKey/destinations/POST', () => {
 
 		assert.ok(!(response instanceof Error));
 		assert.equal(response.ok, false);
-		assert.equal(response.body.data.code, 'A318');
+		assert.equal(response.body.data?.code, 'A318');
 	});
 	void test('rejects the whole request for one invalid number', async (t) => {
 		const { BIZGO_API_KEY } = env;
@@ -91,6 +91,6 @@ void describe('message/bizgo/v1/reservation/resvKey/destinations/POST', () => {
 
 		assert.ok(!(response instanceof Error));
 		assert.equal(response.ok, false);
-		assert.equal(response.body.data.code, 'A306');
+		assert.equal(response.body.data?.code, 'A306');
 	});
 });

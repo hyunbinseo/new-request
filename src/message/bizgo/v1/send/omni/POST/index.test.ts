@@ -72,7 +72,7 @@ void describe('message/bizgo/v1/send/omni/POST', () => {
 
 		assert.ok(!(response instanceof Error));
 		assert.equal(response.ok, false);
-		assert.equal(response.body.data.code, 'A318');
+		assert.equal(response.body.data?.code, 'A318');
 	});
 
 	// See https://github.com/hyunbinseo/new-request/issues/15
@@ -102,7 +102,7 @@ void describe('message/bizgo/v1/send/omni/POST', () => {
 				assert.ok(!(response instanceof Error));
 
 				// International sending must be requested for the API key.
-				if (response.body.data.code === 'A325') return t.skip('A325: no international permission');
+				if (response.body.data?.code === 'A325') return t.skip('A325: no international permission');
 
 				assert.equal(response.ok, true);
 			});

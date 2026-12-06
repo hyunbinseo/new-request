@@ -70,7 +70,7 @@ void describe('message/bizgo/v1/reservation/resvKey/PUT', () => {
 
 				assert.ok(!(response instanceof Error));
 				assert.equal(response.ok, false);
-				assert.equal(response.body.data.code, code);
+				assert.equal(response.body.data?.code, code);
 			});
 		}
 	});
