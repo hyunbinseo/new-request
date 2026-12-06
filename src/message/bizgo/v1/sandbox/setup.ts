@@ -21,5 +21,7 @@ export const globalSetup = async () => {
 		{ ...sandboxOpts, apiKey: BIZGO_API_KEY },
 	);
 	if (!(response instanceof Error) && is(ForbiddenSchema, response.body))
-		throw new Error(`Bizgo sandbox: ${response.body.common.authResult}`);
+		throw new Error(
+			`Bizgo sandbox: ${response.body.common.authResult} (allowlist changes can take up to 30 minutes)`,
+		);
 };
