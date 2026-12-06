@@ -18,7 +18,7 @@ import type * as Update from '#bizgo/v1/reservation/resvKey/PUT/types.ts';
 import type * as Resume from '#bizgo/v1/reservation/resvKey/resume/POST/types.ts';
 import type * as Stop from '#bizgo/v1/reservation/resvKey/stop/POST/types.ts';
 import type * as Send from '#bizgo/v1/send/omni/POST/types.ts';
-import type { Destination } from '#bizgo/v1/types.ts';
+import type { MessageFlowDestination } from '#bizgo/v1/types.ts';
 
 // Path parameters are function arguments (e.g. `getReservation(resvKey, opts)`), so they aren't checked.
 export type Endpoints = {
@@ -98,4 +98,4 @@ export type Sections = {
 // https://github.com/hyunbinseo/new-request/issues/17
 export type Undocumented =
 	| 'POST /api/comm/v1/reservation | Returns | data.data.destinations[].ref'
-	| `GET /api/comm/v1/reservation/resvKey/{resvKey}/destinations | Returns | data.data.destinations[].destData.${keyof Destination}`;
+	| `GET /api/comm/v1/reservation/resvKey/{resvKey}/destinations | Returns | data.data.destinations[].destData.${keyof MessageFlowDestination}`;

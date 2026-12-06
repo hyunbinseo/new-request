@@ -5,6 +5,7 @@ import { PRODUCTION_BASE_URL } from '#bizgo/v1/constants.ts';
 import { 국내_수신번호, 카카오톡_알림톡_메시지 } from '#bizgo/v1/sandbox/constants.ts';
 import { sandboxOpts } from '#bizgo/v1/sandbox/fetch.ts';
 import { getFutureResvSendTime } from '#bizgo/v1/sandbox/time.ts';
+import type { MessageFlowDestination } from '#bizgo/v1/types.ts';
 import { captureFetch } from '#lib/testing.ts';
 import { createReservation } from '../../../POST/index.ts';
 import { cancelReservation } from '../../cancel/POST/index.ts';
@@ -101,5 +102,43 @@ void describe('message/bizgo/v1/reservation/resvKey/destinations/GET', () => {
 			assert.equal(response.ok, false);
 			assert.equal(response.body.data?.code, 'A010');
 		});
+	});
+
+	void test('echoes the sent destination as destData in the sandbox', async (t) => {
+		const { BIZGO_API_KEY } = env;
+		if (!BIZGO_API_KEY) return t.skip();
+
+		const opts = { ...sandboxOpts, apiKey: BIZGO_API_KEY };
+
+		const destination = {
+			to: 국내_수신번호,
+			replaceWords: { name: '홍길동' },
+			ref: 'ref',
+			fallbackFlag: 'N',
+		} satisfies MessageFlowDestination;
+
+		const created = await createReservation(
+			{
+				destinations: [destination],
+				messageFlow: [카카오톡_알림톡_메시지],
+				resvSendTime: getFutureResvSendTime(30 * 60 * 1000),
+			},
+			opts,
+		);
+
+		assert.ok(!(created instanceof Error));
+		assert.equal(created.ok, true);
+
+		const { resvKey } = created.body.data;
+		t.after(() => cancelReservation(resvKey, opts));
+
+		const response = await getReservationDestinations(resvKey, {}, opts);
+
+		assert.ok(!(response instanceof Error));
+		assert.equal(response.ok, true);
+		assert.deepEqual(
+			response.body.data.data.destinations.map((d) => d.destData),
+			[destination],
+		);
 	});
 });

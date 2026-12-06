@@ -1,6 +1,6 @@
 // See https://developers.bizgo.io/api-sdk/api-reference/comm/reservation
 
-import type { Destination, ResultBody } from '#bizgo/v1/types.ts';
+import type { MessageFlowDestination, ResultBody } from '#bizgo/v1/types.ts';
 
 export type DestinationsInput<Recipient> = {
 	/**
@@ -47,7 +47,7 @@ export type ReservationDestination = {
 	destSeq: number;
 	to: string;
 	/** Echoes the sent destination, whose shape is missing in the docs */
-	destData?: Destination;
+	destData?: MessageFlowDestination;
 	status?: string;
 	responseCode?: string;
 	responseText?: string;
