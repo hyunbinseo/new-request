@@ -109,6 +109,7 @@ const createPage = (name: string) => {
 		},
 		method: (verb: string, url: string) => {
 			method = `${verb} ${url}`;
+			occurrence = group = undefined;
 		},
 		group: (label: string | undefined) => {
 			group = label;
