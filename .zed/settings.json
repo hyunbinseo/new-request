@@ -1,15 +1,10 @@
 {
-	"format_on_save": "on",
-	"formatter": [{ "language_server": { "name": "oxfmt" } }],
 	"lsp": {
 		"oxlint": {
 			"initialization_options": {
 				"settings": {
-					"configPath": null,
 					"run": "onType",
-					"disableNestedConfig": false,
-					"fixKind": "safe_fix",
-					"unusedDisableDirectives": "deny"
+					"fixKind": "safe_fix"
 				}
 			}
 		},
@@ -22,5 +17,34 @@
 			}
 		}
 	},
-	"prettier": { "allowed": false }
+	"languages": {
+		"JSON": {
+			"format_on_save": "on",
+			"prettier": { "allowed": false },
+			"formatter": [{ "language_server": { "name": "oxfmt" } }]
+		},
+		"JSONC": {
+			"format_on_save": "on",
+			"prettier": { "allowed": false },
+			"formatter": [{ "language_server": { "name": "oxfmt" } }]
+		},
+		"Markdown": {
+			"format_on_save": "on",
+			"prettier": { "allowed": false },
+			"formatter": [{ "language_server": { "name": "oxfmt" } }]
+		},
+		"TypeScript": {
+			"format_on_save": "on",
+			"prettier": { "allowed": false },
+			"formatter": [
+				{ "language_server": { "name": "oxfmt" } },
+				{ "code_action": "source.fixAll.oxc" }
+			]
+		},
+		"YAML": {
+			"format_on_save": "on",
+			"prettier": { "allowed": false },
+			"formatter": [{ "language_server": { "name": "oxfmt" } }]
+		}
+	}
 }
