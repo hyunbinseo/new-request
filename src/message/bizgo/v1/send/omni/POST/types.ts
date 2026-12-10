@@ -3,6 +3,7 @@
 
 import type {
 	AlimtalkMessage,
+	AndroidRcsMessage,
 	AlimtalkMessageRegular,
 	AlimtalkMessageTemplate,
 	BrandMessage,
@@ -29,6 +30,7 @@ import type {
 
 export type {
 	AlimtalkMessage,
+	AndroidRcsMessage,
 	AlimtalkMessageRegular,
 	AlimtalkMessageTemplate,
 	BrandMessage,

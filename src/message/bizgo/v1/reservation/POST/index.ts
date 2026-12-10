@@ -12,7 +12,7 @@ export type {
 	MmsMessageImage,
 	MmsMessageLong,
 	Options,
-	RcsReservationMessage,
+	RcsMessage,
 	RequestBody,
 	SmsMessage,
 } from './types.ts';

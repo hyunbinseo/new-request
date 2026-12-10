@@ -4,6 +4,7 @@ import { tryFetch } from '#lib/fetch.ts';
 import type { Options, RequestBody, ResponseBody, ResponseBodyException } from './types.ts';
 export type {
 	AlimtalkMessage,
+	AndroidRcsMessage,
 	AlimtalkMessageRegular,
 	AlimtalkMessageTemplate,
 	BrandMessage,

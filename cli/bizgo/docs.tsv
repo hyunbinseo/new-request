@@ -1088,6 +1088,9 @@ comm/rcs	POST /api/comm/v1/send/omni	통합 RCS 발송	Body Parameters	messageFl
 comm/rcs	POST /api/comm/v1/send/omni	통합 RCS 발송	Body Parameters	messageFlow[].rcs.body.description	String	No					
 comm/rcs	POST /api/comm/v1/send/omni	통합 RCS 발송	Body Parameters	messageFlow[].rcs.body.title	String	No					
 comm/rcs	POST /api/comm/v1/send/omni	통합 RCS 발송	Body Parameters	messageFlow[].rcs.body.media	String	No					
+comm/rcs	POST /api/comm/v1/send/omni	통합 RCS 발송	Body Parameters	messageFlow[].rcs.body.title1	String	No		8자			
+comm/rcs	POST /api/comm/v1/send/omni	통합 RCS 발송	Body Parameters	messageFlow[].rcs.body.title2	String	No		20자			
+comm/rcs	POST /api/comm/v1/send/omni	통합 RCS 발송	Body Parameters	messageFlow[].rcs.body.customParam	String	No					
 comm/rcs	POST /api/comm/v1/send/omni	통합 RCS 발송	Body Parameters	messageFlow[].rcs.buttons	Object Array	No					
 comm/rcs	POST /api/comm/v1/send/omni	통합 RCS 발송	Body Parameters	messageFlow[].rcs.buttons[].suggestions	Object Array	No					
 comm/rcs	POST /api/comm/v1/send/omni	통합 RCS 발송	Body Parameters	messageFlow[].rcs.buttons[].suggestions[].action	Object	No					
@@ -1156,6 +1159,9 @@ comm/rcs	POST /api/comm/v1/reservation	예약 발송	Body Parameters	messageFlow
 comm/rcs	POST /api/comm/v1/reservation	예약 발송	Body Parameters	messageFlow[].rcs.body.description	String	No					
 comm/rcs	POST /api/comm/v1/reservation	예약 발송	Body Parameters	messageFlow[].rcs.body.title	String	No					
 comm/rcs	POST /api/comm/v1/reservation	예약 발송	Body Parameters	messageFlow[].rcs.body.media	String	No					
+comm/rcs	POST /api/comm/v1/reservation	예약 발송	Body Parameters	messageFlow[].rcs.body.title1	String	No		8자			
+comm/rcs	POST /api/comm/v1/reservation	예약 발송	Body Parameters	messageFlow[].rcs.body.title2	String	No		20자			
+comm/rcs	POST /api/comm/v1/reservation	예약 발송	Body Parameters	messageFlow[].rcs.body.customParam	String	No					
 comm/rcs	POST /api/comm/v1/reservation	예약 발송	Body Parameters	messageFlow[].rcs.buttons	Object Array	No					
 comm/rcs	POST /api/comm/v1/reservation	예약 발송	Body Parameters	messageFlow[].rcs.buttons[].suggestions	Object Array	No					
 comm/rcs	POST /api/comm/v1/reservation	예약 발송	Body Parameters	messageFlow[].rcs.buttons[].suggestions[].action	Object	No					
@@ -1225,8 +1231,30 @@ comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	
 comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.brandKey	String	Yes					
 comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body	Object	Yes					
 comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.description	String	No					
-comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.title	String	No					
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.title	String	No		30자			
 comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.media	String	No					
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.mediaUrl	String	No					
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.mTitle	String	No		17자			
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.mTitleMedia	String	No					
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.subMainTitle	String	No		30자			
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.subTitle1	String	No		4자			
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.subDesc1	String	No		33자			
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.subImgTitle	String	No		30자			
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.subImgMedia1	String	No					
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.subImgMediaUrl1	String	No					
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.subImgDesc1	String	No		33자			
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.thumbMedia1	String	No					
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.thumbMediaUrl1	String	No					
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.cellTitle	String	No		30자			
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.cellLeft1	String	No					
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.cellRight1	String	No					
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.itemMedia	String	No					
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.itemMediaUrl	String	No					
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.itemTitle	String	No		20자			
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.itemDesc	String	No		18자			
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.notice	String	No					
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.bannerMedia	String	No					
+comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.body.bannerMediaUrl	String	No					
 comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.buttons	Object Array	No					
 comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.buttons[].suggestions	Object Array	No					
 comm/rcs	POST /api/comm/v1/send/omni	안드로이드 RCS 발송	Body Parameters	messageFlow[].rcs.buttons[].suggestions[].action	Object	No					

@@ -12,11 +12,12 @@ import type {
 } from './kakao/brandmessage.ts';
 import type { MmsMessage, MmsMessageImage, MmsMessageLong } from './mms.ts';
 import type { NaverTalkMessage } from './navertalk.ts';
-import type { RcsMessage, RcsReservationMessage } from './rcs.ts';
+import type { AndroidRcsMessage, RcsMessage } from './rcs.ts';
 import type { SmsMessage } from './sms.ts';
 
 export type {
 	AlimtalkMessage,
+	AndroidRcsMessage,
 	AlimtalkMessageRegular,
 	AlimtalkMessageTemplate,
 	BrandMessage,
@@ -29,14 +30,13 @@ export type {
 	MmsMessageLong,
 	NaverTalkMessage,
 	RcsMessage,
-	RcsReservationMessage,
 	SmsMessage,
 };
 
 export type NonTemplateMessageFlowItem =
 	| { sms: SmsMessage }
 	| { mms: MmsMessage }
-	| { rcs: RcsMessage }
+	| { rcs: RcsMessage | AndroidRcsMessage }
 	| { alimtalk: AlimtalkMessageRegular }
 	| { brandmessage: BrandMessageBasic | BrandMessageFree }
 	| { navertalk: NaverTalkMessage }

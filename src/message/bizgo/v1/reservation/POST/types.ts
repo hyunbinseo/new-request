@@ -9,7 +9,7 @@ import type {
 	MmsMessage,
 	MmsMessageImage,
 	MmsMessageLong,
-	RcsReservationMessage,
+	RcsMessage,
 	SmsMessage,
 } from '#bizgo/v1/channels/index.ts';
 import type { DestinationsInput, ResvSendTimeInput } from '#bizgo/v1/reservation/types.ts';
@@ -31,7 +31,7 @@ export type {
 	MmsMessageImage,
 	MmsMessageLong,
 	Options,
-	RcsReservationMessage,
+	RcsMessage,
 	ResponseBodyException,
 	SmsMessage,
 };
@@ -40,7 +40,7 @@ export type {
 type ReservationMessageFlowItem =
 	| { sms: SmsMessage }
 	| { mms: MmsMessage }
-	| { rcs: RcsReservationMessage }
+	| { rcs: RcsMessage }
 	| { alimtalk: AlimtalkMessageRegular }
 	| { brandmessage: BrandMessageBasic | BrandMessageFree }
 	| { international: InternationalMessage };

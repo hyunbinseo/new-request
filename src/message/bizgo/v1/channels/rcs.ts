@@ -37,14 +37,9 @@ type RcsSuggestion = {
 	action?: RcsButtonAction;
 };
 
-// Reservations don't take `copyAllowed`, `header`, or `footer`, which `RcsMessage` adds.
-export type RcsReservationMessage = {
+type RcsMessageBase<Body> = {
 	from: string;
-	body: {
-		title?: string;
-		description?: string;
-		media?: string;
-	};
+	body: { title?: string; description?: string; media?: string } & Body;
 	buttons?: { suggestions?: RcsSuggestion[] }[];
 	formatId: string;
 	brandKey: string;
@@ -56,7 +51,38 @@ export type RcsReservationMessage = {
 	ttl?: string;
 };
 
-export type RcsMessage = RcsReservationMessage & {
+// 통합 RCS, the only RCS that reservations take.
+export type RcsMessage = RcsMessageBase<{
+	title1?: string;
+	title2?: string;
+	customParam?: string;
+}>;
+
+// 안드로이드 RCS. Numbered fields are typed as documented (e.g. only `subTitle1`, not up to `subTitle5`).
+export type AndroidRcsMessage = RcsMessageBase<{
+	mediaUrl?: string;
+	mTitle?: string;
+	mTitleMedia?: string;
+	subMainTitle?: string;
+	subTitle1?: string;
+	subDesc1?: string;
+	subImgTitle?: string;
+	subImgMedia1?: string;
+	subImgMediaUrl1?: string;
+	subImgDesc1?: string;
+	thumbMedia1?: string;
+	thumbMediaUrl1?: string;
+	cellTitle?: string;
+	cellLeft1?: string;
+	cellRight1?: string;
+	itemMedia?: string;
+	itemMediaUrl?: string;
+	itemTitle?: string;
+	itemDesc?: string;
+	notice?: string;
+	bannerMedia?: string;
+	bannerMediaUrl?: string;
+}> & {
 	copyAllowed?: string;
 	header?: string;
 	footer?: string;
