@@ -51,7 +51,7 @@
 		"preversion": "node --run check",
 		"version": "tsdown && git add package.json",
 		"postversion": "git push && git push --tags && node cli/postversion.ts",
-		"test": "node --test --env-file-if-exists=.env --test-global-setup=src/message/bizgo/v1/sandbox/setup.ts",
+		"test": "node --test --test-concurrency=1 --env-file-if-exists=.env --test-global-setup=src/message/bizgo/v1/sandbox/setup.ts",
 		"fmt": "oxfmt",
 		"fmt:check": "oxfmt --check",
 		"lint": "oxlint",
