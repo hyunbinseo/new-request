@@ -17,6 +17,7 @@ export type ResvSendTimeInput = {
 	 * - 10 minutes to 1 year ahead
 	 * - Not 20:00–08:00 KST for ads
 	 * - Sooner is rejected with `A823` on update
+	 * - Later is rejected with `A331` on update
 	 */
 	resvSendTime: string;
 };
