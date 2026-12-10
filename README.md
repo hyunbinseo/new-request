@@ -29,7 +29,7 @@ await sendEmail(body, { serverToken: 'secret', from: 'sender@example.com' });
 - **Zero Overhead**: Primarily types with minimal runtime code
 - **Easy Migration**: Uses each API's native request body format
 - **Explicit Errors**: Type-safe responses without `try...catch`
-- **Fetch API**: Built on the Fetch API with override support
+- **Fetch API**: Native or custom `fetch`, with `AbortSignal` support
 
 ## Installation
 
@@ -74,7 +74,7 @@ const response = await sendEmail(
 		TextBody: 'Email body',
 		From: 'sender@example.com', // optional override
 	},
-	options,
+	{ ...options, signal: AbortSignal.timeout(5000) }, // optional signal
 );
 
 if (response instanceof Error) {
