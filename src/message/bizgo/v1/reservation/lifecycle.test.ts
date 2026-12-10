@@ -4,7 +4,8 @@ import { env } from 'node:process';
 import { describe, test } from 'node:test';
 import { 국내_수신번호, 카카오톡_알림톡_메시지 } from '#bizgo/v1/sandbox/constants.ts';
 import { sandboxOptsForNewReservation } from '#bizgo/v1/sandbox/fetch.ts';
-import { toResvSendTime } from '#bizgo/v1/sandbox/time.ts';
+import { KST_OFFSET, toResvSendTime } from '#bizgo/v1/sandbox/time.ts';
+import type { MessageFlowDestination } from '#bizgo/v1/types.ts';
 import { getReservations, type Query } from './list/GET/index.ts';
 import { createReservation } from './POST/index.ts';
 import { cancelReservation } from './resvKey/cancel/POST/index.ts';
@@ -26,11 +27,22 @@ void describe('message/bizgo/v1/reservation', () => {
 
 		const opts = { ...sandboxOptsForNewReservation, apiKey: BIZGO_API_KEY };
 
+		const destination = {
+			to: 국내_수신번호,
+			replaceWords: { name: '홍길동' },
+			ref: 'dest-ref',
+			fallbackFlag: 'N',
+		} satisfies MessageFlowDestination;
+
+		// Sent as UTC to check that it is read as KST.
+		const intended = Date.now() + 10 * 60 * 60 * 1000;
+		const utc = new Date(intended).toISOString().slice(0, 19).replace('T', ' ');
+
 		const created = await createReservation(
 			{
-				destinations: [{ to: 국내_수신번호, ref: 'dest-ref' }],
+				destinations: [destination],
 				messageFlow: [카카오톡_알림톡_메시지],
-				resvSendTime: toResvSendTime(30 * 60 * 1000),
+				resvSendTime: utc,
 				resvName: '알림톡 예약 발송',
 				ref: `mt-resv-${Date.now()}-${randomBytes(4).toString('hex')}`,
 			},
@@ -68,6 +80,30 @@ void describe('message/bizgo/v1/reservation', () => {
 
 			for (const value of [data.resvSendTime, data.updateDate, data.regDate])
 				assert.match(value, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+09:00$/);
+
+			assert.equal(Date.parse(data.resvSendTime), Math.floor(intended / 1000) * 1000 - KST_OFFSET);
+		});
+
+		await t.test('GET destinations', async (t) => {
+			await t.test('echoes the sent destination as destData', async () => {
+				const response = await getReservationDestinations(resvKey, {}, opts);
+
+				assert.ok(!(response instanceof Error));
+				assert.equal(response.ok, true);
+				assert.ok('data' in response.body.data);
+				assert.deepEqual(
+					response.body.data.data.destinations.map((d) => d.destData),
+					[destination],
+				);
+			});
+
+			await t.test('rejects a limit over 1000', async () => {
+				const response = await getReservationDestinations(resvKey, { limit: 1001 }, opts);
+
+				assert.ok(!(response instanceof Error));
+				assert.equal(response.ok, false);
+				assert.equal(response.body.data?.code, 'A213');
+			});
 		});
 
 		const resvSendTime = toResvSendTime(40 * 60 * 1000);
@@ -83,6 +119,31 @@ void describe('message/bizgo/v1/reservation', () => {
 			assert.equal(response.ok, true);
 			assert.ok('data' in response.body.data);
 			assert.equal(response.body.data.data.resvName, '알림톡 예약 수정');
+		});
+
+		await t.test('PUT resvKey rejects an out-of-range resvSendTime', async (t) => {
+			const cases = [
+				{ name: 'less than 10 minutes ahead', ms: 5 * 60 * 1000, code: 'A823' },
+				{
+					name: 'more than 1 year ahead',
+					ms: 367 * 24 * 60 * 60 * 1000, // over a year even across Feb 29
+					code: 'A331',
+				},
+			];
+
+			for (const { name, ms, code } of cases) {
+				await t.test(name, async () => {
+					const response = await updateReservation(
+						resvKey,
+						{ resvSendTime: toResvSendTime(ms) },
+						opts,
+					);
+
+					assert.ok(!(response instanceof Error));
+					assert.equal(response.ok, false);
+					assert.equal(response.body.data?.code, code);
+				});
+			}
 		});
 
 		await t.test('GET list', async () => {
@@ -103,6 +164,30 @@ void describe('message/bizgo/v1/reservation', () => {
 
 				query.lastSeq = data.lastSeq;
 			}
+		});
+
+		await t.test('POST destinations rejects over 1000 destinations', async () => {
+			const response = await addReservationDestinations(
+				resvKey,
+				{ destinations: Array.from({ length: 1001 }, () => ({ to: 국내_수신번호 })) },
+				opts,
+			);
+
+			assert.ok(!(response instanceof Error));
+			assert.equal(response.ok, false);
+			assert.equal(response.body.data?.code, 'A318');
+		});
+
+		await t.test('POST destinations rejects the whole request for one invalid number', async () => {
+			const response = await addReservationDestinations(
+				resvKey,
+				{ destinations: [{ to: 국내_수신번호 }, { to: '123' }] },
+				opts,
+			);
+
+			assert.ok(!(response instanceof Error));
+			assert.equal(response.ok, false);
+			assert.equal(response.body.data?.code, 'A306');
 		});
 
 		await t.test('POST, GET, and DELETE destinations', async () => {

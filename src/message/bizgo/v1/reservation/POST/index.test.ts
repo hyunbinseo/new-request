@@ -3,9 +3,8 @@ import { env } from 'node:process';
 import { describe, test } from 'node:test';
 import { 국내_수신번호, 카카오톡_알림톡_메시지 } from '#bizgo/v1/sandbox/constants.ts';
 import { sandboxOptsForNewReservation } from '#bizgo/v1/sandbox/fetch.ts';
-import { toResvSendTime, KST_OFFSET } from '#bizgo/v1/sandbox/time.ts';
+import { toResvSendTime } from '#bizgo/v1/sandbox/time.ts';
 import { cancelReservation } from '../resvKey/cancel/POST/index.ts';
-import { getReservation } from '../resvKey/GET/index.ts';
 import { createReservation } from './index.ts';
 
 void describe('message/bizgo/v1/reservation/POST', () => {
@@ -56,42 +55,5 @@ void describe('message/bizgo/v1/reservation/POST', () => {
 
 		assert.equal(response.ok, false);
 		assert.equal(response.body.data?.code, 'A318');
-	});
-
-	void test('reads a UTC resvSendTime as KST', async (t) => {
-		const { BIZGO_API_KEY } = env;
-		if (!BIZGO_API_KEY) return t.skip();
-
-		const opts = { ...sandboxOptsForNewReservation, apiKey: BIZGO_API_KEY };
-
-		const intended = Date.now() + 10 * 60 * 60 * 1000;
-		const utc = new Date(intended).toISOString().slice(0, 19).replace('T', ' ');
-
-		const created = await createReservation(
-			{
-				destinations: [{ to: 국내_수신번호 }],
-				messageFlow: [카카오톡_알림톡_메시지],
-				resvSendTime: utc,
-			},
-			opts,
-		);
-
-		assert.ok(!(created instanceof Error));
-		assert.equal(created.ok, true);
-		assert.ok('resvKey' in created.body.data);
-
-		const { resvKey } = created.body.data;
-		t.after(() => cancelReservation(resvKey, opts));
-
-		const response = await getReservation(resvKey, opts);
-
-		assert.ok(!(response instanceof Error));
-		assert.equal(response.ok, true);
-		assert.ok('data' in response.body.data);
-
-		assert.equal(
-			Date.parse(response.body.data.data.resvSendTime),
-			Math.floor(intended / 1000) * 1000 - KST_OFFSET,
-		);
 	});
 });
