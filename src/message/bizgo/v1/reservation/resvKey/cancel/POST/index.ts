@@ -16,6 +16,7 @@ export const cancelReservation = (resvKey: string, opts: Options) =>
 					method: 'POST',
 					headers: {
 						'Authorization': opts.apiKey,
+						// Rejected with `A400` without it, though the docs omit it
 						'Content-Type': 'application/json',
 					},
 				},
