@@ -59,7 +59,7 @@
 	},
 	"devDependencies": {
 		"@arethetypeswrong/core": "^0.18.5",
-		"@types/node": "^26.6.2",
+		"@types/node": "^26.6.11",
 		"linkedom": "^0.18.15",
 		"oxfmt": "^0.70.0",
 		"oxlint": "^1.85.0",
@@ -77,7 +77,7 @@
 		},
 		"runtime": {
 			"name": "node",
-			"version": "26.10.0",
+			"version": "26.15.0",
 			"onFail": "download"
 		}
 	},
