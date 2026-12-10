@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { env } from 'node:process';
 import { describe, test } from 'node:test';
 import { 국내_수신번호, 카카오톡_알림톡_메시지 } from '#bizgo/v1/sandbox/constants.ts';
-import { sandboxOpts } from '#bizgo/v1/sandbox/fetch.ts';
+import { sandboxOptsForNewReservation } from '#bizgo/v1/sandbox/fetch.ts';
 import { getFutureResvSendTime, KST_OFFSET } from '#bizgo/v1/sandbox/time.ts';
 import { cancelReservation } from '../resvKey/cancel/POST/index.ts';
 import { getReservation } from '../resvKey/GET/index.ts';
@@ -13,7 +13,7 @@ void describe('message/bizgo/v1/reservation/POST', () => {
 		const { BIZGO_API_KEY } = env;
 		if (!BIZGO_API_KEY) return t.skip();
 
-		const opts = { ...sandboxOpts, apiKey: BIZGO_API_KEY };
+		const opts = { ...sandboxOptsForNewReservation, apiKey: BIZGO_API_KEY };
 
 		const cases = [
 			{ name: 'less than 10 minutes ahead', ms: 5 * 60 * 1000, code: 'A316' },
@@ -50,7 +50,7 @@ void describe('message/bizgo/v1/reservation/POST', () => {
 		const { BIZGO_API_KEY } = env;
 		if (!BIZGO_API_KEY) return t.skip();
 
-		const opts = { ...sandboxOpts, apiKey: BIZGO_API_KEY };
+		const opts = { ...sandboxOptsForNewReservation, apiKey: BIZGO_API_KEY };
 
 		const response = await createReservation(
 			{
@@ -75,7 +75,7 @@ void describe('message/bizgo/v1/reservation/POST', () => {
 		const { BIZGO_API_KEY } = env;
 		if (!BIZGO_API_KEY) return t.skip();
 
-		const opts = { ...sandboxOpts, apiKey: BIZGO_API_KEY };
+		const opts = { ...sandboxOptsForNewReservation, apiKey: BIZGO_API_KEY };
 
 		const response = await createReservation(
 			{
@@ -100,7 +100,7 @@ void describe('message/bizgo/v1/reservation/POST', () => {
 		const { BIZGO_API_KEY } = env;
 		if (!BIZGO_API_KEY) return t.skip();
 
-		const opts = { ...sandboxOpts, apiKey: BIZGO_API_KEY };
+		const opts = { ...sandboxOptsForNewReservation, apiKey: BIZGO_API_KEY };
 
 		const response = await createReservation(
 			{
@@ -124,7 +124,7 @@ void describe('message/bizgo/v1/reservation/POST', () => {
 		const { BIZGO_API_KEY } = env;
 		if (!BIZGO_API_KEY) return t.skip();
 
-		const opts = { ...sandboxOpts, apiKey: BIZGO_API_KEY };
+		const opts = { ...sandboxOptsForNewReservation, apiKey: BIZGO_API_KEY };
 
 		const intended = Date.now() + 10 * 60 * 60 * 1000;
 		const utc = new Date(intended).toISOString().slice(0, 19).replace('T', ' ');

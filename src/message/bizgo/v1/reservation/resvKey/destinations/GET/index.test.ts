@@ -3,7 +3,7 @@ import { env } from 'node:process';
 import { describe, test } from 'node:test';
 import { PRODUCTION_BASE_URL } from '#bizgo/v1/constants.ts';
 import { 국내_수신번호, 카카오톡_알림톡_메시지 } from '#bizgo/v1/sandbox/constants.ts';
-import { sandboxOpts } from '#bizgo/v1/sandbox/fetch.ts';
+import { sandboxOptsForNewReservation } from '#bizgo/v1/sandbox/fetch.ts';
 import { getFutureResvSendTime } from '#bizgo/v1/sandbox/time.ts';
 import type { MessageFlowDestination } from '#bizgo/v1/types.ts';
 import { captureFetch } from '#lib/testing.ts';
@@ -59,7 +59,7 @@ void describe('message/bizgo/v1/reservation/resvKey/destinations/GET', () => {
 		const { BIZGO_API_KEY } = env;
 		if (!BIZGO_API_KEY) return t.skip();
 
-		const opts = { ...sandboxOpts, apiKey: BIZGO_API_KEY };
+		const opts = { ...sandboxOptsForNewReservation, apiKey: BIZGO_API_KEY };
 
 		const created = await createReservation(
 			{
@@ -108,7 +108,7 @@ void describe('message/bizgo/v1/reservation/resvKey/destinations/GET', () => {
 		const { BIZGO_API_KEY } = env;
 		if (!BIZGO_API_KEY) return t.skip();
 
-		const opts = { ...sandboxOpts, apiKey: BIZGO_API_KEY };
+		const opts = { ...sandboxOptsForNewReservation, apiKey: BIZGO_API_KEY };
 
 		const destination = {
 			to: 국내_수신번호,

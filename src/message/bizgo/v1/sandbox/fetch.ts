@@ -8,29 +8,36 @@ import { SANDBOX_BASE_URL } from '#bizgo/v1/constants.ts';
 // See https://developers.bizgo.io/api-sdk/api-reference#rate-limit
 const throttledFetch = throttle(fetch, 4, 1000, { strict: true });
 
-const RetryableSchema = object({
-	data: object({
-		// `A020`: rate limited, in case other test files share the limit.
-		// `A821`: not found, since a new reservation takes a few seconds to be readable.
-		code: picklist(['A020', 'A821']),
-	}),
-});
-
 // Retried with backoff (1s, 2s, 4s, 8s).
-export const sandboxFetch: typeof fetch = async (input, init) => {
-	for (let attempt = 0; ; attempt++) {
-		const response = await throttledFetch(input instanceof Request ? input.clone() : input, init);
+const createSandboxFetch = (codes: [string, ...string[]]): typeof fetch => {
+	const RetryableSchema = object({ data: object({ code: picklist(codes) }) });
 
-		const body: unknown = await response
-			.clone()
-			.json()
-			.catch(() => undefined);
+	return async (input, init) => {
+		for (let attempt = 0; ; attempt++) {
+			const response = await throttledFetch(input instanceof Request ? input.clone() : input, init);
 
-		if (!is(RetryableSchema, body) || attempt === 4) return response;
+			const body: unknown = await response
+				.clone()
+				.json()
+				.catch(() => undefined);
 
-		await wait(1000 * 2 ** attempt);
-	}
+			if (!is(RetryableSchema, body) || attempt === 4) return response;
+
+			await wait(1000 * 2 ** attempt);
+		}
+	};
 };
 
 // The API key is shared with production, so `baseURL` must never be omitted.
-export const sandboxOpts = { baseURL: SANDBOX_BASE_URL, fetch: sandboxFetch };
+// `A020`: rate limited, in case another client shares the API key.
+export const sandboxOpts = {
+	baseURL: SANDBOX_BASE_URL,
+	fetch: createSandboxFetch(['A020']),
+};
+
+// `A821`: not found, since a new reservation takes a few seconds to be readable.
+// Only for tests that create one, so others can assert `A821` without the backoff.
+export const sandboxOptsForNewReservation = {
+	baseURL: SANDBOX_BASE_URL,
+	fetch: createSandboxFetch(['A020', 'A821']),
+};

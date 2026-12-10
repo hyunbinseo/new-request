@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { env } from 'node:process';
 import { describe, test } from 'node:test';
 import { 국내_수신번호, 카카오톡_알림톡_메시지 } from '#bizgo/v1/sandbox/constants.ts';
-import { sandboxOpts } from '#bizgo/v1/sandbox/fetch.ts';
+import { sandboxOptsForNewReservation } from '#bizgo/v1/sandbox/fetch.ts';
 import { getFutureResvSendTime } from '#bizgo/v1/sandbox/time.ts';
 import { getReservations, type Query } from './list/GET/index.ts';
 import { createReservation } from './POST/index.ts';
@@ -24,7 +24,7 @@ void describe('message/bizgo/v1/reservation', () => {
 		const { BIZGO_API_KEY } = env;
 		if (!BIZGO_API_KEY) return t.skip();
 
-		const opts = { ...sandboxOpts, apiKey: BIZGO_API_KEY };
+		const opts = { ...sandboxOptsForNewReservation, apiKey: BIZGO_API_KEY };
 
 		const created = await createReservation(
 			{
