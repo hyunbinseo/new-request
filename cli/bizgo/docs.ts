@@ -79,6 +79,8 @@ const HEADER = [
 	...CONSTRAINTS,
 ].join('\t');
 const SNAPSHOT_PATH = join(import.meta.dirname, 'docs.tsv');
+// Written on every run, so the snapshot only changes when the docs do.
+const META_PATH = join(import.meta.dirname, 'docs.json');
 
 type Row = string; // tab-separated HEADER columns, without CONSTRAINTS
 
@@ -210,6 +212,7 @@ const fetchSources = async (lang: string, prefix: string) => {
 	] as const;
 };
 
+const meta = { crawledAt: new Date().toISOString() };
 const parsed = new Map(
 	(
 		await Promise.all(Object.entries(LANGS).map(([lang, prefix]) => fetchSources(lang, prefix)))
@@ -263,6 +266,7 @@ const label = (row: Row) => {
 const next = [HEADER, ...rows.map(label)].join('\n') + '\n';
 const previous = await readFile(SNAPSHOT_PATH, 'utf8').catch(() => '');
 await writeFile(SNAPSHOT_PATH, next);
+await writeFile(META_PATH, JSON.stringify(meta, null, '\t') + '\n');
 
 console.log(`${rows.length} fields from ${[...sources.keys()].join(', ')}`);
 if (drift.length) {
