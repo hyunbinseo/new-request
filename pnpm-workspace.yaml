@@ -1,2 +1,5 @@
+permissions:
+  tsdown:
+    skills: false
 update:
   githubActions: true
