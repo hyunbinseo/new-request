@@ -4,7 +4,7 @@ import { env } from 'node:process';
 import { describe, test } from 'node:test';
 import { 국내_수신번호, 카카오톡_알림톡_메시지 } from '#bizgo/v1/sandbox/constants.ts';
 import { sandboxOptsForNewReservation } from '#bizgo/v1/sandbox/fetch.ts';
-import { getFutureResvSendTime } from '#bizgo/v1/sandbox/time.ts';
+import { toResvSendTime } from '#bizgo/v1/sandbox/time.ts';
 import { getReservations, type Query } from './list/GET/index.ts';
 import { createReservation } from './POST/index.ts';
 import { cancelReservation } from './resvKey/cancel/POST/index.ts';
@@ -30,7 +30,7 @@ void describe('message/bizgo/v1/reservation', () => {
 			{
 				destinations: [{ to: 국내_수신번호, ref: 'dest-ref' }],
 				messageFlow: [카카오톡_알림톡_메시지],
-				resvSendTime: getFutureResvSendTime(30 * 60 * 1000),
+				resvSendTime: toResvSendTime(30 * 60 * 1000),
 				resvName: '알림톡 예약 발송',
 				ref: `mt-resv-${Date.now()}-${randomBytes(4).toString('hex')}`,
 			},
@@ -71,7 +71,7 @@ void describe('message/bizgo/v1/reservation', () => {
 		});
 
 		const now = new Date();
-		const resvSendTime = getFutureResvSendTime(40 * 60 * 1000, now);
+		const resvSendTime = toResvSendTime(40 * 60 * 1000, now);
 
 		await t.test('PUT resvKey', async () => {
 			const response = await updateReservation(
@@ -107,9 +107,9 @@ void describe('message/bizgo/v1/reservation', () => {
 				}
 			};
 
-			assert.equal(await isListed(getFutureResvSendTime(39 * 60 * 1000, now)), true);
+			assert.equal(await isListed(toResvSendTime(39 * 60 * 1000, now)), true);
 			assert.equal(await isListed(resvSendTime), true);
-			assert.equal(await isListed(getFutureResvSendTime(41 * 60 * 1000, now)), false);
+			assert.equal(await isListed(toResvSendTime(41 * 60 * 1000, now)), false);
 		});
 
 		await t.test('POST, GET, and DELETE destinations', async () => {

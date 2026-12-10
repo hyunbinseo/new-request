@@ -3,7 +3,7 @@ import { env } from 'node:process';
 import { describe, test } from 'node:test';
 import { 국내_수신번호, 카카오톡_알림톡_메시지 } from '#bizgo/v1/sandbox/constants.ts';
 import { sandboxOptsForNewReservation } from '#bizgo/v1/sandbox/fetch.ts';
-import { getFutureResvSendTime, KST_OFFSET } from '#bizgo/v1/sandbox/time.ts';
+import { toResvSendTime, KST_OFFSET } from '#bizgo/v1/sandbox/time.ts';
 import { cancelReservation } from '../resvKey/cancel/POST/index.ts';
 import { getReservation } from '../resvKey/GET/index.ts';
 import { createReservation } from './index.ts';
@@ -30,7 +30,7 @@ void describe('message/bizgo/v1/reservation/POST', () => {
 					{
 						destinations: [{ to: 국내_수신번호 }],
 						messageFlow: [카카오톡_알림톡_메시지],
-						resvSendTime: getFutureResvSendTime(ms),
+						resvSendTime: toResvSendTime(ms),
 					},
 					opts,
 				);
@@ -56,7 +56,7 @@ void describe('message/bizgo/v1/reservation/POST', () => {
 			{
 				destinations: [{ to: 국내_수신번호 }, { to: '123' }],
 				messageFlow: [카카오톡_알림톡_메시지],
-				resvSendTime: getFutureResvSendTime(30 * 60 * 1000),
+				resvSendTime: toResvSendTime(30 * 60 * 1000),
 			},
 			opts,
 		);
@@ -81,7 +81,7 @@ void describe('message/bizgo/v1/reservation/POST', () => {
 			{
 				destinations: [{ to: 국내_수신번호 }],
 				messageFlow: [카카오톡_알림톡_메시지],
-				resvSendTime: getFutureResvSendTime(30 * 60 * 1000).replace(' ', 'T'),
+				resvSendTime: toResvSendTime(30 * 60 * 1000).replace(' ', 'T'),
 			},
 			opts,
 		);
@@ -106,7 +106,7 @@ void describe('message/bizgo/v1/reservation/POST', () => {
 			{
 				destinations: Array.from({ length: 1001 }, () => ({ to: 국내_수신번호 })),
 				messageFlow: [카카오톡_알림톡_메시지],
-				resvSendTime: getFutureResvSendTime(30 * 60 * 1000),
+				resvSendTime: toResvSendTime(30 * 60 * 1000),
 			},
 			opts,
 		);

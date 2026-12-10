@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { env } from 'node:process';
 import { describe, test } from 'node:test';
 import { sandboxOpts } from '#bizgo/v1/sandbox/fetch.ts';
-import { getFutureResvSendTime } from '#bizgo/v1/sandbox/time.ts';
+import { toResvSendTime } from '#bizgo/v1/sandbox/time.ts';
 import { captureFetch } from '#lib/testing.ts';
 import { getReservations, type Query } from './index.ts';
 
@@ -55,7 +55,7 @@ void describe('message/bizgo/v1/reservation/list/GET', () => {
 		if (!BIZGO_API_KEY) return t.skip();
 
 		const opts = { ...sandboxOpts, apiKey: BIZGO_API_KEY };
-		const resvSendTime = getFutureResvSendTime(0);
+		const resvSendTime = toResvSendTime(0);
 
 		// See https://github.com/hyunbinseo/new-request/issues/9
 		await t.test('rejects a month or day alone', async () => {

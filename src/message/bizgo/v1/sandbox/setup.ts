@@ -2,7 +2,7 @@ import { env } from 'node:process';
 import { is, literal, object, string } from 'valibot';
 import { getReservations } from '#bizgo/v1/reservation/list/GET/index.ts';
 import { sandboxOpts } from '#bizgo/v1/sandbox/fetch.ts';
-import { getFutureResvSendTime } from '#bizgo/v1/sandbox/time.ts';
+import { toResvSendTime } from '#bizgo/v1/sandbox/time.ts';
 
 const ForbiddenSchema = object({
 	common: object({
@@ -18,7 +18,7 @@ export const globalSetup = async () => {
 	if (!BIZGO_API_KEY) return;
 
 	const response = await getReservations(
-		{ resvSendTime: getFutureResvSendTime(0), limit: 0 },
+		{ resvSendTime: toResvSendTime(0), limit: 0 },
 		{ ...sandboxOpts, apiKey: BIZGO_API_KEY },
 	);
 	if (response instanceof Error) {

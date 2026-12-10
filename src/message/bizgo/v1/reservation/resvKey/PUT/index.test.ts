@@ -4,7 +4,7 @@ import { describe, test } from 'node:test';
 import { PRODUCTION_BASE_URL } from '#bizgo/v1/constants.ts';
 import { 국내_수신번호, 카카오톡_알림톡_메시지 } from '#bizgo/v1/sandbox/constants.ts';
 import { sandboxOptsForNewReservation } from '#bizgo/v1/sandbox/fetch.ts';
-import { getFutureResvSendTime } from '#bizgo/v1/sandbox/time.ts';
+import { toResvSendTime } from '#bizgo/v1/sandbox/time.ts';
 import { captureFetch } from '#lib/testing.ts';
 import { createReservation } from '../../POST/index.ts';
 import { cancelReservation } from '../cancel/POST/index.ts';
@@ -39,7 +39,7 @@ void describe('message/bizgo/v1/reservation/resvKey/PUT', () => {
 			{
 				destinations: [{ to: 국내_수신번호 }],
 				messageFlow: [카카오톡_알림톡_메시지],
-				resvSendTime: getFutureResvSendTime(30 * 60 * 1000),
+				resvSendTime: toResvSendTime(30 * 60 * 1000),
 			},
 			opts,
 		);
@@ -64,7 +64,7 @@ void describe('message/bizgo/v1/reservation/resvKey/PUT', () => {
 			await t.test(name, async () => {
 				const response = await updateReservation(
 					resvKey,
-					{ resvSendTime: getFutureResvSendTime(ms) },
+					{ resvSendTime: toResvSendTime(ms) },
 					opts,
 				);
 
