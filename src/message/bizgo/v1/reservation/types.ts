@@ -14,9 +14,9 @@ export type DestinationsInput<Recipient> = {
 export type ResvSendTimeInput = {
 	/**
 	 * - `yyyy-MM-dd HH:mm:ss` in KST (e.g. `2026-05-01 10:00:00`)
-	 * - `yyyy-MM-ddTHH:mm:ss` is rejected with `A315` on create
 	 * - 10 minutes to 1 year ahead
-	 * - Sooner is rejected with `A316` on create and `A823` on update, and later with `A331`
+	 * - Not 20:00–08:00 KST for ads
+	 * - Sooner is rejected with `A823` on update
 	 */
 	resvSendTime: string;
 };

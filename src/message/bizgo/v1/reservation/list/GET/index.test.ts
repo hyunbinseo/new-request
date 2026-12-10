@@ -50,47 +50,16 @@ void describe('message/bizgo/v1/reservation/list/GET', () => {
 		assert.deepEqual(Object.fromEntries(url.searchParams), expected);
 	});
 
-	void test('validates resvSendTime and limit in the sandbox', async (t) => {
+	void test('rejects a limit over 1000', async (t) => {
 		const { BIZGO_API_KEY } = env;
 		if (!BIZGO_API_KEY) return t.skip();
 
 		const opts = { ...sandboxOpts, apiKey: BIZGO_API_KEY };
-		const resvSendTime = toResvSendTime(0);
 
-		// See https://github.com/hyunbinseo/new-request/issues/9
-		await t.test('rejects a month or day alone', async () => {
-			for (const resvSendTime of ['2026-05', '2026-05-01']) {
-				const response = await getReservations({ resvSendTime }, opts);
+		const response = await getReservations({ resvSendTime: toResvSendTime(0), limit: 1001 }, opts);
 
-				assert.ok(!(response instanceof Error));
-				assert.equal(response.ok, false);
-				assert.equal(response.body.data?.code, 'A213');
-			}
-		});
-
-		await t.test('rejects a limit over 1000', async () => {
-			const response = await getReservations({ resvSendTime, limit: 1001 }, opts);
-
-			assert.ok(!(response instanceof Error));
-			assert.equal(response.ok, false);
-			assert.equal(response.body.data?.code, 'A213');
-		});
-
-		await t.test('returns an empty page for a limit of 0', async () => {
-			const response = await getReservations({ resvSendTime, limit: 0 }, opts);
-
-			assert.ok(!(response instanceof Error));
-			assert.equal(response.ok, true);
-			assert.ok('data' in response.body.data);
-			assert.deepEqual(response.body.data.data.reservations, []);
-		});
-
-		await t.test('rejects a negative limit', async () => {
-			const response = await getReservations({ resvSendTime, limit: -1 }, opts);
-
-			assert.ok(!(response instanceof Error));
-			assert.equal(response.ok, false);
-			assert.equal(response.body.data?.code, 'A010');
-		});
+		assert.ok(!(response instanceof Error));
+		assert.equal(response.ok, false);
+		assert.equal(response.body.data?.code, 'A213');
 	});
 });

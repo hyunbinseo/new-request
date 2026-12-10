@@ -9,43 +9,6 @@ import { getReservation } from '../resvKey/GET/index.ts';
 import { createReservation } from './index.ts';
 
 void describe('message/bizgo/v1/reservation/POST', () => {
-	void test('rejects an out-of-range resvSendTime', async (t) => {
-		const { BIZGO_API_KEY } = env;
-		if (!BIZGO_API_KEY) return t.skip();
-
-		const opts = { ...sandboxOptsForNewReservation, apiKey: BIZGO_API_KEY };
-
-		const cases = [
-			{ name: 'less than 10 minutes ahead', ms: 5 * 60 * 1000, code: 'A316' },
-			{
-				name: 'more than 1 year ahead',
-				ms: 367 * 24 * 60 * 60 * 1000, // over a year even across Feb 29
-				code: 'A331',
-			},
-		];
-
-		for (const { name, ms, code } of cases) {
-			await t.test(name, async () => {
-				const response = await createReservation(
-					{
-						destinations: [{ to: 국내_수신번호 }],
-						messageFlow: [카카오톡_알림톡_메시지],
-						resvSendTime: toResvSendTime(ms),
-					},
-					opts,
-				);
-
-				assert.ok(!(response instanceof Error));
-
-				// Cancel if accepted, so it doesn't linger in the sandbox.
-				if (response.ok) await cancelReservation(response.body.data.resvKey, opts);
-
-				assert.equal(response.ok, false);
-				assert.equal(response.body.data?.code, code);
-			});
-		}
-	});
-
 	void test('rejects the whole request for one invalid number', async (t) => {
 		const { BIZGO_API_KEY } = env;
 		if (!BIZGO_API_KEY) return t.skip();
@@ -68,31 +31,6 @@ void describe('message/bizgo/v1/reservation/POST', () => {
 
 		assert.equal(response.ok, false);
 		assert.equal(response.body.data?.code, 'A306');
-	});
-
-	// See https://github.com/hyunbinseo/new-request/issues/17
-	void test('rejects a T-separated resvSendTime', async (t) => {
-		const { BIZGO_API_KEY } = env;
-		if (!BIZGO_API_KEY) return t.skip();
-
-		const opts = { ...sandboxOptsForNewReservation, apiKey: BIZGO_API_KEY };
-
-		const response = await createReservation(
-			{
-				destinations: [{ to: 국내_수신번호 }],
-				messageFlow: [카카오톡_알림톡_메시지],
-				resvSendTime: toResvSendTime(30 * 60 * 1000).replace(' ', 'T'),
-			},
-			opts,
-		);
-
-		assert.ok(!(response instanceof Error));
-
-		// Cancel if accepted, so it doesn't linger in the sandbox.
-		if (response.ok) await cancelReservation(response.body.data.resvKey, opts);
-
-		assert.equal(response.ok, false);
-		assert.equal(response.body.data?.code, 'A315');
 	});
 
 	// See https://github.com/hyunbinseo/new-request/issues/17

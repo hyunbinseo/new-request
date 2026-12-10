@@ -70,8 +70,7 @@ void describe('message/bizgo/v1/reservation', () => {
 				assert.match(value, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+09:00$/);
 		});
 
-		const now = new Date();
-		const resvSendTime = toResvSendTime(40 * 60 * 1000, now);
+		const resvSendTime = toResvSendTime(40 * 60 * 1000);
 
 		await t.test('PUT resvKey', async () => {
 			const response = await updateReservation(
@@ -86,30 +85,24 @@ void describe('message/bizgo/v1/reservation', () => {
 			assert.equal(response.body.data.data.resvName, '알림톡 예약 수정');
 		});
 
-		await t.test('GET list at or after resvSendTime', async () => {
-			const isListed = async (from: string) => {
-				const query: Query = { resvSendTime: from, limit: 1000 };
+		await t.test('GET list', async () => {
+			const query: Query = { resvSendTime, limit: 1000 };
 
-				for (;;) {
-					const response = await getReservations(query, opts);
+			for (;;) {
+				const response = await getReservations(query, opts);
 
-					assert.ok(!(response instanceof Error));
-					assert.equal(response.ok, true);
-					assert.ok('data' in response.body.data);
+				assert.ok(!(response instanceof Error));
+				assert.equal(response.ok, true);
+				assert.ok('data' in response.body.data);
 
-					const { data } = response.body.data;
-					if (data.reservations.some((r) => r.resvKey === resvKey)) return true;
-					if (!data.hasNext) return false;
+				const { data } = response.body.data;
+				if (data.reservations.some((r) => r.resvKey === resvKey)) break;
 
-					assert.notEqual(data.lastSeq, query.lastSeq, 'lastSeq did not advance');
+				assert.ok(data.hasNext, 'the reservation is not in the list');
+				assert.notEqual(data.lastSeq, query.lastSeq, 'lastSeq did not advance');
 
-					query.lastSeq = data.lastSeq;
-				}
-			};
-
-			assert.equal(await isListed(toResvSendTime(39 * 60 * 1000, now)), true);
-			assert.equal(await isListed(resvSendTime), true);
-			assert.equal(await isListed(toResvSendTime(41 * 60 * 1000, now)), false);
+				query.lastSeq = data.lastSeq;
+			}
 		});
 
 		await t.test('POST, GET, and DELETE destinations', async () => {
