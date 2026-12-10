@@ -11,7 +11,8 @@ const ForbiddenSchema = object({
 	}),
 });
 
-// Stops the run before any test if this IP is not on the API key's allowlist.
+// Warns before any test if the sandbox is unreachable or this IP is not on the API key's allowlist.
+// Not thrown, so tests for other vendors still run.
 export const globalSetup = async () => {
 	const { BIZGO_API_KEY } = env;
 	if (!BIZGO_API_KEY) return;
@@ -20,8 +21,9 @@ export const globalSetup = async () => {
 		{ resvSendTime: getFutureResvSendTime(0), limit: 0 },
 		{ ...sandboxOpts, apiKey: BIZGO_API_KEY },
 	);
-	if (!(response instanceof Error) && is(ForbiddenSchema, response.body))
-		throw new Error(
-			`Bizgo sandbox: ${response.body.common.authResult} (allowlist changes can take up to 30 minutes)`,
-		);
+	if (response instanceof Error) {
+		console.warn(`Bizgo sandbox: ${response.message}`);
+	} else if (is(ForbiddenSchema, response.body)) {
+		console.warn(`Bizgo sandbox: ${response.body.common.authResult}`);
+	}
 };
