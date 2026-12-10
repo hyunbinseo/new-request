@@ -51,7 +51,7 @@
 		"prepack": "node --run check && node --run build",
 		"preversion": "node --run check",
 		"version": "node --run build && git add package.json",
-		"postversion": "git push && git push --tags && node cli/postversion.ts",
+		"postversion": "git push && git push --tags",
 		"test": "node --test --test-concurrency=1 --env-file-if-exists=.env --test-global-setup=src/message/bizgo/v1/sandbox/setup.ts",
 		"fmt": "vp fmt",
 		"lint:fix": "vp lint --fix"
