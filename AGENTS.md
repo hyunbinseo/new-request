@@ -75,3 +75,21 @@ GET  /v1/user/id/{id}      →  v1/user/id/GET
 - Grouped into one lifecycle test when endpoints depend on each other.
 - Placed in the endpoint's `index.test.ts`, except lifecycle tests, which go in `<version>/<resource>/lifecycle.test.ts`.
 - Sandbox helpers go in `<vendor>/<version>/sandbox/`.
+
+## Release Notes
+
+Written for every release on GitHub (no `CHANGELOG.md`). User-facing changes only, not tests, tooling, or dependency bumps. Sections without changes are omitted.
+
+```md
+## Breaking Changes
+
+- <change>, with migration steps
+
+## Features
+
+- <change>
+
+## Fixes
+
+- <change>
+```
