@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict';
+import { env } from 'node:process';
+import { describe, test } from 'node:test';
+import { 국내_수신번호, 카카오톡_알림톡_메시지 } from '#bizgo/v1/sandbox/constants.ts';
+import { sandboxOptsForNewReservation } from '#bizgo/v1/sandbox/fetch.ts';
+import { toResvSendTime } from '#bizgo/v1/sandbox/time.ts';
+import { cancelReservation } from '../resvKey/cancel/POST/index.ts';
+import { createReservation } from './index.ts';
+
+void describe('message/bizgo/v1/reservation/POST', () => {
+	void test('rejects the whole request for one invalid number', async (t) => {
+		const { BIZGO_API_KEY } = env;
+		if (!BIZGO_API_KEY) return t.skip();
+
+		const opts = { ...sandboxOptsForNewReservation, apiKey: BIZGO_API_KEY };
+
+		const response = await createReservation(
+			{
+				destinations: [{ to: 국내_수신번호 }, { to: '123' }],
+				messageFlow: [카카오톡_알림톡_메시지],
+				resvSendTime: toResvSendTime(30 * 60 * 1000),
+			},
+			opts,
+		);
+
+		assert.ok(!(response instanceof Error));
+
+		// Cancel if accepted, so it doesn't linger in the sandbox.
+		if (response.ok) await cancelReservation(response.body.data.resvKey, opts);
+
+		assert.equal(response.ok, false);
+		assert.equal(response.body.data?.code, 'A306');
+	});
+
+	// See https://github.com/hyunbinseo/new-request/issues/17
+	void test('rejects over 1000 destinations', async (t) => {
+		const { BIZGO_API_KEY } = env;
+		if (!BIZGO_API_KEY) return t.skip();
+
+		const opts = { ...sandboxOptsForNewReservation, apiKey: BIZGO_API_KEY };
+
+		const response = await createReservation(
+			{
+				destinations: Array.from({ length: 1001 }, () => ({ to: 국내_수신번호 })),
+				messageFlow: [카카오톡_알림톡_메시지],
+				resvSendTime: toResvSendTime(30 * 60 * 1000),
+			},
+			opts,
+		);
+
+		assert.ok(!(response instanceof Error));
+
+		// Cancel if accepted, so it doesn't linger in the sandbox.
+		if (response.ok) await cancelReservation(response.body.data.resvKey, opts);
+
+		assert.equal(response.ok, false);
+		assert.equal(response.body.data?.code, 'A318');
+	});
+});

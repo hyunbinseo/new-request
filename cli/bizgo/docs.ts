@@ -1,5 +1,5 @@
 // Checks that Bizgo's web API reference and llms-full.txt describe the same fields
-// for the wrapped endpoint, and snapshots them (no prose) to track upstream changes.
+// for the wrapped endpoints, and snapshots them (no prose) to track upstream changes.
 // https://github.com/hyunbinseo/new-request/issues/18
 
 import { readFile, writeFile } from 'node:fs/promises';
@@ -11,14 +11,29 @@ const ORIGIN = 'https://developers.bizgo.io';
 const LANGS = { ko: '', en: '/en' };
 
 // scope
-const ENDPOINT = 'POST /api/comm/v1/send/omni';
-// linked from src/message/bizgo/v1/channels
+// src/message/bizgo/v1/<endpoint>/<METHOD>
+const ENDPOINTS = new Set([
+	'POST /api/comm/v1/send/omni',
+	'POST /api/comm/v1/reservation',
+	'GET /api/comm/v1/reservation/list',
+	'GET /api/comm/v1/reservation/resvKey/{resvKey}',
+	'PUT /api/comm/v1/reservation/resvKey/{resvKey}',
+	'POST /api/comm/v1/reservation/resvKey/{resvKey}/cancel',
+	'POST /api/comm/v1/reservation/resvKey/{resvKey}/stop',
+	'POST /api/comm/v1/reservation/resvKey/{resvKey}/resume',
+	'POST /api/comm/v1/reservation/resvKey/{resvKey}/destinations',
+	'GET /api/comm/v1/reservation/resvKey/{resvKey}/destinations',
+	'DELETE /api/comm/v1/reservation/resvKey/{resvKey}/destinations/msgKey/{msgKey}',
+]);
+// channels in src/message/bizgo/v1/channels, and the reservation management endpoints
 const PAGES = [
+	'comm/international',
 	'comm/kakao-alimtalk',
 	'comm/kakao-brand',
 	'comm/mt',
 	'comm/naver-talktalk',
 	'comm/rcs',
+	'comm/reservation',
 ];
 
 // parsing
@@ -53,22 +68,33 @@ const parseConstraints = (description: string) => {
 };
 
 // output
-const HEADER = ['page', 'section', 'group', 'path', 'type', 'required', ...CONSTRAINTS].join('\t');
+const HEADER = [
+	'page',
+	'endpoint',
+	'section',
+	'group',
+	'path',
+	'type',
+	'required',
+	...CONSTRAINTS,
+].join('\t');
 const SNAPSHOT_PATH = join(import.meta.dirname, 'docs.tsv');
+// Written on every run, so the snapshot only changes when the docs do.
+const META_PATH = join(import.meta.dirname, 'docs.json');
 
 type Row = string; // tab-separated HEADER columns, without CONSTRAINTS
 
-// Collects a page's fields for ENDPOINT. A page can document it more than once
-// (e.g. per message type), so each occurrence is numbered (e.g. "POST /api/... #2")
-// and its heading is kept in `titles` (e.g. "Send an SMS (short message)").
+// Collects a page's fields for ENDPOINTS. A page can document one more than once
+// (e.g. per message type), so each occurrence is numbered (e.g. "#2")
+// and its heading is kept in `titles` (e.g. "SMS(단문메시지) 발송").
 const createPage = (name: string) => {
 	const rows = new Set<Row>();
 	const duplicates: Row[] = []; // listed more than once in the same occurrence
 	const constraints = new Map<Row, string>(); // tab-separated CONSTRAINTS columns
-	const titles: string[] = [];
-	let title: string | undefined; // e.g. "Send an SMS (short message)"
+	const titles: { method: string; title: string }[] = [];
+	let title: string | undefined; // e.g. "SMS(단문메시지) 발송"
 	let method: string | undefined; // e.g. "POST /api/comm/v1/send/omni"
-	let endpoint: string | undefined; // e.g. "POST /api/comm/v1/send/omni #2"
+	let occurrence: string | undefined; // e.g. "#2"
 	let group: string | undefined; // e.g. "Body Parameters"
 	let count = 0;
 
@@ -79,21 +105,22 @@ const createPage = (name: string) => {
 		titles,
 		heading: (text: string) => {
 			title = text;
-			method = endpoint = group = undefined;
+			method = occurrence = group = undefined;
 		},
 		method: (verb: string, url: string) => {
 			method = `${verb} ${url}`;
+			occurrence = group = undefined;
 		},
 		group: (label: string | undefined) => {
 			group = label;
 		},
 		field: (path: string, type: string, required: boolean, description?: string) => {
-			if (!group || method !== ENDPOINT) return;
-			if (!endpoint) {
-				endpoint = `${ENDPOINT} #${++count}`;
-				titles.push(title ?? '');
+			if (!group || !method || !ENDPOINTS.has(method)) return;
+			if (!occurrence) {
+				occurrence = `#${++count}`;
+				titles.push({ method, title: title ?? '' });
 			}
-			const row = [name, endpoint, group, path, type, required ? 'Yes' : 'No'].join('\t');
+			const row = [name, method, occurrence, group, path, type, required ? 'Yes' : 'No'].join('\t');
 			if (rows.has(row)) duplicates.push(row);
 			rows.add(row);
 			if (description !== undefined) constraints.set(row, parseConstraints(description));
@@ -186,6 +213,7 @@ const fetchSources = async (lang: string, prefix: string) => {
 	] as const;
 };
 
+const meta = { crawledAt: new Date().toISOString() };
 const parsed = new Map(
 	(
 		await Promise.all(Object.entries(LANGS).map(([lang, prefix]) => fetchSources(lang, prefix)))
@@ -219,27 +247,27 @@ const drift = [
 
 // The snapshot labels each occurrence by its llms-ko heading instead of its number,
 // so adding or removing a section doesn't renumber the rows after it.
-// A heading repeated on the same page keeps the number, so its occurrences stay distinct.
+// A heading repeated for the same endpoint on a page keeps the number, so its occurrences stay distinct.
 const titles = new Map(
 	(parsed.get('llms-ko') ?? []).flatMap((page, i) =>
-		page.titles.map((title, n) => {
-			const unique = page.titles.indexOf(title) === page.titles.lastIndexOf(title);
-			return [`${PAGES[i]}\t${ENDPOINT} #${n + 1}` as string, unique ? title : ''] as const;
+		page.titles.map(({ method, title }, n) => {
+			const same = page.titles.filter((t) => t.method === method && t.title === title);
+			return [`${PAGES[i]}\t#${n + 1}` as string, same.length === 1 ? title : ''] as const;
 		}),
 	),
 );
 const label = (row: Row) => {
-	const [page, endpoint, ...rest] = row.split('\t');
+	const [page, method, occurrence, ...rest] = row.split('\t');
 	const values = constraints.get(row);
 	const empty = CONSTRAINTS.map(() => '').join('\t');
-	return [page, titles.get(`${page}\t${endpoint}`) || endpoint, ...rest, values ?? empty].join(
-		'\t',
-	);
+	const section = titles.get(`${page}\t${occurrence}`) || occurrence;
+	return [page, method, section, ...rest, values ?? empty].join('\t');
 };
 
 const next = [HEADER, ...rows.map(label)].join('\n') + '\n';
 const previous = await readFile(SNAPSHOT_PATH, 'utf8').catch(() => '');
 await writeFile(SNAPSHOT_PATH, next);
+await writeFile(META_PATH, JSON.stringify(meta, null, '\t') + '\n');
 
 console.log(`${rows.length} fields from ${[...sources.keys()].join(', ')}`);
 if (drift.length) {
@@ -247,6 +275,8 @@ if (drift.length) {
 	process.exitCode = 1;
 }
 if (previous !== next) {
-	console.error('Snapshot changed: review and commit cli/bizgo/docs.tsv');
+	console.error(
+		'Snapshot changed: review and commit cli/bizgo/docs.tsv, then run `node --run check`',
+	);
 	process.exitCode = 1;
 }
