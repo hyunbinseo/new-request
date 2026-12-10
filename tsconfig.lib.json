@@ -4,7 +4,7 @@
 	"exclude": ["src/**/*.test.*", "src/**/sandbox"],
 	"compilerOptions": {
 		"lib": [
-			"es2023", // sync with tsdown.config.ts's target
+			"es2023", // sync with vite.config.ts's pack.target
 			"webworker" // sync with tsconfig.json's lib
 		],
 		"types": []

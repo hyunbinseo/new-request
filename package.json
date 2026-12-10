@@ -45,29 +45,25 @@
 		"access": "public"
 	},
 	"scripts": {
-		"check": "tsc && tsc -p tsconfig.lib.json && node cli/bizgo/checker.ts",
+		"build": "vp pack",
+		"check": "vp check && tsc -p tsconfig.lib.json && node cli/bizgo/checker.ts",
 		"check:upstream": "node cli/bizgo/docs.ts",
-		"prepack": "node --run check && tsdown",
+		"prepack": "node --run check && node --run build",
 		"preversion": "node --run check",
-		"version": "tsdown && git add package.json",
+		"version": "node --run build && git add package.json",
 		"postversion": "git push && git push --tags && node cli/postversion.ts",
 		"test": "node --test --test-concurrency=1 --env-file-if-exists=.env --test-global-setup=src/message/bizgo/v1/sandbox/setup.ts",
-		"fmt": "oxfmt",
-		"fmt:check": "oxfmt --check",
-		"lint": "oxlint",
-		"lint:fix": "oxlint --fix"
+		"fmt": "vp fmt",
+		"lint:fix": "vp lint --fix"
 	},
 	"devDependencies": {
 		"@arethetypeswrong/core": "^0.18.5",
 		"@types/node": "^26.6.11",
 		"linkedom": "^0.18.15",
-		"oxfmt": "^0.82.0",
-		"oxlint": "^1.97.0",
-		"oxlint-tsgolint": "^7.0.2009",
 		"publint": "^0.3.25",
-		"tsdown": "^0.23.9",
 		"typescript": "^7.1.1-rc",
-		"valibot": "^1.6.0"
+		"valibot": "^1.6.0",
+		"vite-plus": "catalog:"
 	},
 	"devEngines": {
 		"packageManager": {
