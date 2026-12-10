@@ -48,6 +48,7 @@ void describe('sms/twilio/2010-04-01/POST', () => {
 		assert.deepEqual(Object.fromEntries(formData), expected);
 	});
 
+	// TODO: Run against the sandbox, never verified
 	void test('sends an SMS to the sandbox', async (t) => {
 		const { TWILIO_TEST_ACCOUNT_SID, TWILIO_TEST_AUTH_TOKEN } = env;
 		if (!TWILIO_TEST_ACCOUNT_SID || !TWILIO_TEST_AUTH_TOKEN) return t.skip();
