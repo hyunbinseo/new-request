@@ -13,7 +13,9 @@
 		"url": "git+https://github.com/hyunbinseo/new-request.git"
 	},
 	"files": [
-		"dist"
+		"cli/bizgo/docs.tsv",
+		"dist",
+		"src/**/README.md"
 	],
 	"type": "module",
 	"sideEffects": false,

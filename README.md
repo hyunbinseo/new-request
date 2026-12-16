@@ -23,6 +23,13 @@ await fetch('https://api.postmarkapp.com/email', {
 await sendEmail(body, { serverToken: 'secret', from: 'sender@example.com' });
 ```
 
+> [!NOTE]
+> **For coding agents:** Read the installed package before searching the web or vendor docs.
+>
+> 1. Find the module in `exports` of this package's `package.json`.
+> 2. Read the `index.d.ts` next to the listed `index.js`, and the type files it imports. They cover request, response, and option types.
+> 3. Only if that isn't enough, read the vendor's `README.md` under `src/` in this package. If there is none, see the links in [Services](#services).
+
 ## Features
 
 - **Type Safety**: Fully typed request and response bodies
@@ -110,7 +117,7 @@ import { sendEmail } from 'new-request/email/postmark/POST';
 ### Message (Web Hook, Push, etc.)
 
 - [Pushover](https://pushover.net/)
-- [비즈고](https://developers.bizgo.io/) (문자, RCS, 카카오 비즈메시지, 네이버 톡톡, 국제메시지)
+- [비즈고](https://developers.bizgo.io/) (문자, RCS, 카카오 비즈메시지, 네이버 톡톡, 국제메시지) — [README](src/message/bizgo/README.md)
 - [NHN Dooray! 두레이 메신저 웹 훅](https://helpdesk.dooray.com/share/pages/9wWo-xwiR66BO5LGshgVTg/2900079421986850197)
 
 ```ts
@@ -118,8 +125,6 @@ import { sendMessage } from 'new-request/message/bizgo/v1/send/omni/POST';
 import { sendMessage } from 'new-request/message/dooray/POST';
 import { pushMessage } from 'new-request/message/pushover/1/POST';
 ```
-
-See [비즈고 예약 메시지](docs/비즈고-예약-메시지.md) for the reservation endpoints.
 
 ### SMS
 
@@ -133,7 +138,7 @@ import { sendSms } from 'new-request/sms/twilio/2010-04-01/POST';
 
 ### TTS
 
-- [CLOVA Voice](https://www.ncloud.com/product/aiService/clovaVoice)
+- [CLOVA Voice](https://www.ncloud.com/product/aiService/clovaVoice) — [README](src/tts/naver/README.md)
 
 ```ts
 import { textToSpeech } from 'new-request/tts/naver/v1/POST';
