@@ -12,7 +12,8 @@
 			"initialization_options": {
 				"settings": {
 					"fmt.configPath": "./vite.config.ts",
-					"run": "onSave"
+					"run": "onSave",
+					"fmt.disableNestedConfig": true
 				}
 			}
 		}
@@ -36,10 +37,8 @@
 		"TypeScript": {
 			"format_on_save": "on",
 			"prettier": { "allowed": false },
-			"formatter": [
-				{ "language_server": { "name": "oxfmt" } },
-				{ "code_action": "source.fixAll.oxc" }
-			]
+			"formatter": [{ "language_server": { "name": "oxfmt" } }],
+			"code_actions_on_format": { "source.fixAll.oxc": true }
 		},
 		"YAML": {
 			"format_on_save": "on",
